@@ -201,15 +201,6 @@
 	(define (get-total-count-right)   (get-total right-total-key 1))
 	(define (get-total-sum-right)     (get-total right-total-key 2))
 
-	;--------
-	; Backwards-compatibility method. Remove this someday.
-	; Note that various old datasets store wild-card counts here,
-	; and so this method is explicitly needed to access old data.
-	; The old data does not have the support-totals, above.
-	; Return the grand-total count. Use the CountTruthValue.
-	(define (get-wild-wild-count)
-		(cog-tv-count (cog-tv (LLOBJ 'wild-wild))))
-
 	;-------------------------------------------
 	; Force data to be recomputed, by clobbering any
 	; existing data.
@@ -273,10 +264,6 @@
 			((total-count-right)  (get-total-count-right))
 			((total-sum-left)     (get-total-sum-left))
 			((total-sum-right)    (get-total-sum-right))
-
-			; The 'wild-wild-count method provides backwards-compat
-			; with the old `add-pair-count-api` object. Remove whenever.
-			((wild-wild-count)    (get-wild-wild-count))
 
 			((set-size)           (apply set-size args))
 			((set-left-norms)     (apply set-left-norms args))
