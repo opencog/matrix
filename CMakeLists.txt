@@ -113,6 +113,25 @@ INCLUDE_DIRECTORIES(${PROJECT_SOURCE_DIR}
 INCLUDE(OpenCogMacros)
 INCLUDE(OpenCogGuile)
 
+# ----------------------------------------------------------
+# Check if RocksStorage is available by trying to load the Guile module
+
+IF (HAVE_GUILE)
+	EXECUTE_PROCESS(
+		COMMAND guile -c "(use-modules (opencog persist-rocks))"
+		RESULT_VARIABLE ROCKS_MODULE_RESULT
+		OUTPUT_QUIET ERROR_QUIET
+	)
+
+	IF (ROCKS_MODULE_RESULT EQUAL 0)
+		SET(HAVE_ROCKS_STORAGE 1)
+		ADD_DEFINITIONS(-DHAVE_ROCKS_STORAGE)
+		MESSAGE(STATUS "RocksStorage found - enabling storage tests")
+	ELSE ()
+		MESSAGE(STATUS "RocksStorage not found - skipping storage tests")
+	ENDIF ()
+ENDIF (HAVE_GUILE)
+
 # ==========================================================
 # Decide what to build, based on the packages found.
 
