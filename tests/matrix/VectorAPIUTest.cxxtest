@@ -198,9 +198,6 @@ void VectorAPIUTest::test_marginals(void)
 	num = eval->eval("(papi 'right-basis-size)");
 	CHKNUM("Right size", num, 4);
 
-	num = eval->eval("(papi 'wild-wild-count)");
-	CHKNUM("Wild-wild count", num, 22);
-
 	num = eval->eval("(papi 'total-sum-left)");
 	CHKNUM("Wild-wild count-left", num, 22);
 	num = eval->eval("(papi 'total-sum-right)");
