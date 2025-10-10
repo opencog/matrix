@@ -11,13 +11,24 @@ LINK_DIRECTORIES(
 )
 
 LINK_LIBRARIES(
-	# persist-sql
 	${ATOMSPACE_LIBRARIES}
 	${COGUTIL_LIBRARY}
 )
 
-IF (HAVE_ATOMSPACE_PGRES)
+# Check if RocksStorage is available by trying to load the Guile module
+EXECUTE_PROCESS(
+	COMMAND guile -c "(use-modules (opencog persist-rocks))"
+	RESULT_VARIABLE ROCKS_MODULE_RESULT
+	OUTPUT_QUIET ERROR_QUIET
+)
+
+IF (ROCKS_MODULE_RESULT EQUAL 0)
+	SET(HAVE_ROCKS_STORAGE 1)
+	ADD_DEFINITIONS(-DHAVE_ROCKS_STORAGE)
+	MESSAGE(STATUS "RocksStorage found - enabling storage tests")
 	ADD_CXXTEST(VectorAPIUTest)
-ENDIF (HAVE_ATOMSPACE_PGRES)
+ELSE ()
+	MESSAGE(STATUS "RocksStorage not found - skipping storage tests")
+ENDIF ()
 
 ADD_GUILE_TEST(MarginalTest marginal-test.scm)
