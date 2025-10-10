@@ -517,14 +517,22 @@ void VectorAPIUTest::test_dynamic(void)
 #ifdef HAVE_ROCKS_STORAGE
 	logger().debug("BEGIN TEST: %s", __FUNCTION__);
 
-	// Where the data comes from.
-	std::string rc = eval->eval("(use-modules (opencog persist-rocks))");
+	// Load the test data first
+	std::string rc = eval->eval("(load-from-path \"tests/matrix/basic-data.scm\")");
+	CHKERR;
+
+	// Where the data will be stored
+	rc = eval->eval("(use-modules (opencog persist-rocks))");
 	CHKERR;
 
 	rc = eval->eval("(define rsn (RocksStorageNode \"rocks:///tmp/vector-api-utest-dynamic/\"))");
 	CHKERR;
 
 	rc = eval->eval("(cog-open rsn)");
+	CHKERR;
+
+	// Store the atomspace to RocksStorage
+	rc = eval->eval("(store-atomspace rsn)");
 	CHKERR;
 
 	std::string num = eval->eval("(dosi 'right-product (Word \"table\") (Word \"dog\"))");
