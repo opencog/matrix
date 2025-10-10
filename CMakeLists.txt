@@ -99,17 +99,6 @@ IF (NOT CXXTEST_FOUND)
 ENDIF (NOT CXXTEST_FOUND)
 
 # ----------------------------------------------------------
-# Needed for unit tests
-FIND_PACKAGE(AtomSpacePgres)
-IF (ATOMSPACE_PGRES_FOUND)
-	MESSAGE(STATUS "AtomSpace Postgres found.")
-	ADD_DEFINITIONS(-DHAVE_ATOMSPACE_PGRES)
-	SET(HAVE_ATOMSPACE_PGRES 1)
-ELSE (ATOMSPACE_PGRES_FOUND)
-	MESSAGE(STATUS "AtomSpace Postgres missing: needed for unit tests.")
-ENDIF (ATOMSPACE_PGRES_FOUND)
-
-# ----------------------------------------------------------
 # Is guile installed?
 
 include(OpenCogFindGuile)
@@ -241,14 +230,14 @@ SUMMARY_ADD("Matrix" "AtomSpace Sparse Matrix Tools" HAVE_ATOMSPACE)
 SUMMARY_ADD("Doxygen"    "Code documentation" DOXYGEN_FOUND)
 
 # Argh. Print the right message
-IF (HAVE_ATOMSPACE_PGRES)
+IF (HAVE_ATOMSPACE_ROCKS)
 	SUMMARY_ADD("Unit tests" "Unit tests" CXXTEST_FOUND)
-ELSE (HAVE_ATOMSPACE_PGRES)
+ELSE (HAVE_ATOMSPACE_ROCKS)
 	IF (CXXTEST_FOUND)
-		SUMMARY_ADD("Unit tests" "Some but not all unit tests (atomspace-pgres missing)" CXXTEST_FOUND)
+		SUMMARY_ADD("Unit tests" "Some but not all unit tests (atomspace-rocks missing)" CXXTEST_FOUND)
 	ELSE (CXXTEST_FOUND)
 		SUMMARY_ADD("Unit tests" "Unit tests" CXXTEST_FOUND)
 	ENDIF (CXXTEST_FOUND)
-ENDIF (HAVE_ATOMSPACE_PGRES)
+ENDIF (HAVE_ATOMSPACE_ROCKS)
 
 SUMMARY_SHOW()
