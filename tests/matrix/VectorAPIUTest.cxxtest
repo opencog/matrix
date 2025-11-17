@@ -98,7 +98,7 @@ class VectorAPIUTest :  public CxxTest::TestSuite
 void VectorAPIUTest::setUp(void)
 {
 	as = createAtomSpace();
-	eval = new SchemeEval(as);
+	eval = SchemeEval::get_scheme_evaluator(as);
 
 	// Proper UTF-8 behaviour requires the right locale.
 	// Do not use LC_ALL, as otherwise the printing of the numeric
@@ -124,8 +124,6 @@ void VectorAPIUTest::setUp(void)
 
 void VectorAPIUTest::tearDown(void)
 {
-	delete eval;
-	eval = NULL;
 }
 
 // ====================================================================
