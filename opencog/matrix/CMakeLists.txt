@@ -1,5 +1,6 @@
 ADD_GUILE_MODULE (FILES
 	matrix.scm
+	random.scm
 	bin-count.scm
 	compute-mi.scm
 	cosine.scm
