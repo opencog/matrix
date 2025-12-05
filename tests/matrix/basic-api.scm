@@ -36,7 +36,7 @@
 	;
 	(define (get-pair L-ATOM R-ATOM)
 		(define maybe-list (cog-link 'ListLink L-ATOM R-ATOM))
-		(if (null? maybe-list) '()
+		(if (not maybe-list) '()
 			(cog-link 'EvaluationLink (Predicate "foo") maybe-list)))
 
 	; Return the observed count for the pair PAIR.
@@ -47,7 +47,7 @@
 	; exists, else return zero.
 	(define (get-pair-count L-ATOM R-ATOM)
 		(define stats-atom (get-pair L-ATOM R-ATOM))
-		(if (null? stats-atom) 0 (get-count stats-atom)))
+		(if (not stats-atom) 0 (get-count stats-atom)))
 
 	; Return the atom holding the count, creating it if it does
 	; not yet exist.  Returns the same structure as the 'item-pair
