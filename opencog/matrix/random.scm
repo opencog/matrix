@@ -22,15 +22,13 @@
 		(fluid-set! rand-state-fluid
 			(seed->random-state (get-internal-real-time))))
 
-	; XXX FIXME -- this is a stunningly slow and sloppy random-string
-	; generator. But whatever.  I don't have the hours in the day to fix
-	; everything.
-	(while (> str-length 0)
-		(set! str (string-append str (string (string-ref alphanumeric
-			(random alphlen (fluid-ref rand-state-fluid))))))
-		(set! str-length (- str-length 1))
-	)
-	str
+	; Build random part by collecting chars into a list
+	(define rs (fluid-ref rand-state-fluid))
+	(let loop ((n str-length) (chars '()))
+		(if (zero? n)
+			(string-append str (list->string chars))
+			(loop (- n 1)
+				(cons (string-ref alphanumeric (random alphlen rs)) chars))))
 )
 
 (define-public (random-node-name node-type random-length prefix)
